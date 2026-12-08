@@ -43,11 +43,25 @@ content="index,follow,max-image-preview:large"
 
 <link rel="stylesheet" href="style.css?v=20260722-2">
 
-</head>
+<style>
+/* The existing photograph remains untouched. A live HTML screen follows its geometry. */
+.hero-brand-screen{position:absolute;z-index:1;pointer-events:none;transform-origin:0 0;width:600px;height:400px;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,#172b44 0%,#0b121e 45%,#080d13 100%);color:#f4f7fc;font-family:Inter,Arial,sans-serif;padding:26px 28px 24px;box-sizing:border-box;visibility:hidden}
+.hero-brand-screen *{box-sizing:border-box}
+.hbs-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:1.6px;color:#aabbd0;font-weight:700}
+.hbs-mark{font-size:17px;font-weight:900;letter-spacing:-.7px;color:white}
+.hbs-heading{font-size:29px;letter-spacing:-1.1px;font-weight:800;line-height:1.12;margin:18px 0 7px}
+.hbs-sub{font-size:13px;color:#a6b8cb;margin:0 0 20px}
+.hbs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hbs-card{height:94px;border:1px solid #293a4c;border-radius:9px;background:linear-gradient(145deg,#172231,#101822);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;white-space:nowrap}
+.hbs-logo{display:flex;align-items:center;justify-content:center;gap:6px;font-size:20px;font-weight:800;letter-spacing:-.7px}
+.hbs-logo svg{width:26px;height:26px;flex-shrink:0}
+.hbs-category{font-size:10px;color:#a6b8cb;letter-spacing:.25px}
+.hbs-foot{margin-top:17px;text-align:center;color:#8da2b9;font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
+</style></head>
 <body>
 <main class="hero" id="home">
 
-<div class="overlay"></div>
+<div class="hero-brand-screen" aria-label="Selected brand collaboration examples"><div class="hbs-top"><span class="hbs-mark">MBojar</span><span>CREATOR PARTNERSHIPS</span></div><div class="hbs-heading">Selected brand collaborations.</div><p class="hbs-sub">Connecting creators with brands across industries.</p><div class="hbs-grid"><div class="hbs-card"><div class="hbs-logo" style=""><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4385ff"/><path d="M3 25 12 11 17 18 21 12 29 25Z" fill="#0b1628"/></svg><span>NordVPN</span></div><div class="hbs-category">Cybersecurity</div></div><div class="hbs-card"><div class="hbs-logo" style=""><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#21dfa8" d="M10 3h20l-4 8H13l-2 4h11l-4 7H7L3 29H0l6-14h7l3-6H7Z"/></svg><span>Freecash</span></div><div class="hbs-category">Rewards platform</div></div><div class="hbs-card"><div class="hbs-logo" style=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 7 27 19Q25 26 16 31 7 26 5 19L3 7Z" fill="#408bff"/><path d="m10 17 5 5 8-11" stroke="white" stroke-width="3" fill="none"/></svg><span>Atlas VPN</span></div><div class="hbs-category">Cybersecurity</div></div><div class="hbs-card"><div class="hbs-logo" style=""><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="13" stroke="#f54750" stroke-width="7" fill="none"/></svg><span>Opera</span></div><div class="hbs-category">Technology</div></div><div class="hbs-card"><div class="hbs-logo" style="font-size:17px;letter-spacing:0"><span>WAR THUNDER</span></div><div class="hbs-category">Gaming</div></div><div class="hbs-card"><div class="hbs-logo" style="color:#ff8c43"><span>TEMU</span></div><div class="hbs-category">E-commerce</div></div></div><div class="hbs-foot">Past collaboration examples · Not current offers</div></div>\n<div class="overlay"></div>
 
 <nav class="nav">
 
@@ -633,5 +647,16 @@ submitButton.textContent=old;
 }
 </script>
 
-</body>
+<script>
+(()=>{const hero=document.querySelector('.hero'),screen=document.querySelector('.hero-brand-screen');if(!hero||!screen)return;
+function layout(){const st=getComputedStyle(hero),w=hero.clientWidth,h=hero.clientHeight;let iw,ih;const size=st.backgroundSize.split(' ');const length=(s,n)=>s.endsWith('%')?parseFloat(s)*n/100:parseFloat(s);
+if(size[0]==='cover'||size[0]==='contain'){const k=(size[0]==='cover'?Math.max:Math.min)(w/1536,h/1024);iw=1536*k;ih=1024*k;}else{iw=size[0]==='auto'?NaN:length(size[0],w);ih=!size[1]||size[1]==='auto'?NaN:length(size[1],h);if(!Number.isFinite(iw))iw=Number.isFinite(ih)?ih*1.5:1536;if(!Number.isFinite(ih))ih=iw/1.5;}
+const pos=(s,space)=>s==='right'||s==='bottom'?space:s==='center'?space/2:s==='left'||s==='top'?0:s.endsWith('%')?parseFloat(s)*space/100:parseFloat(s)||0;
+const x=pos(st.backgroundPositionX,w-iw),y=pos(st.backgroundPositionY,h-ih),k=iw/1536;
+// Match the four corners of the visible screen; preserve the pointing hand using a tiny notch.
+const pts=[[270,408],[862,410],[884,776],[273,803]];
+const p=pts.map(([a,b])=>[x+a*k,y+b*k]);const [A,B,C,D]=p;const dx1=B[0]-C[0],dx2=D[0]-C[0],dx3=A[0]-B[0]+C[0]-D[0],dy1=B[1]-C[1],dy2=D[1]-C[1],dy3=A[1]-B[1]+C[1]-D[1],det=dx1*dy2-dx2*dy1;const g=(dx3*dy2-dx2*dy3)/det,j=(dx1*dy3-dx3*dy1)/det;const a=(B[0]-A[0]+g*B[0])/600,b=(D[0]-A[0]+j*D[0])/400,d=(B[1]-A[1]+g*B[1])/600,e=(D[1]-A[1]+j*D[1])/400;
+screen.style.left='0';screen.style.top='0';screen.style.transform='matrix3d('+[a,d,0,g/600,b,e,0,j/400,0,0,1,0,A[0],A[1],0,1].join(',')+')';screen.style.clipPath='polygon(0 0,100% 0,100% 45%,97.8% 46%,97.5% 50%,100% 53%,100% 100%,0 100%)';screen.style.visibility='visible';
+}new ResizeObserver(layout).observe(hero);window.addEventListener('load',layout);layout();})();
+</script></body>
 </html>
