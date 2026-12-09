@@ -70,10 +70,15 @@ content="index,follow,max-image-preview:large"
       <defs>
         <clipPath id="laptop-screen-clip"><path d="M270 407 L862 409 L872 591 Q866 594 868 604 Q869 612 877 615 L882 774 L274 804 Z"/></clipPath>
         <linearGradient id="laptop-screen-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#131416"/><stop offset="1" stop-color="#09090b"/></linearGradient>
+      <linearGradient id="laptop-screen-reflection" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#b9c3cf" stop-opacity=".065"/><stop offset=".48" stop-color="#b9c3cf" stop-opacity=".01"/><stop offset="1" stop-color="#000" stop-opacity=".10"/></linearGradient>
       </defs>
       <g clip-path="url(#laptop-screen-clip)">
         <path d="M265 403 L865 405 L887 779 L269 809 Z" fill="url(#laptop-screen-bg)"/>
-        <g transform="matrix(1 0 .022 1 0 0)" font-family="Inter, Arial, sans-serif">
+        <foreignObject x="0" y="0" width="1536" height="1024" pointer-events="none">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:1536px;height:1024px;overflow:hidden;">
+            <div style="position:absolute;left:0;top:0;width:592px;height:397px;transform-origin:0 0;transform:matrix3d(1.124171286152,0.062294916704,0,0.000144050216,-0.010023042674,0.941024518329,0,-0.000073352589,0,0,1,0,270,407,0,1);opacity:0.91;filter:blur(0.35px);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="592" height="397" viewBox="270 407 592 397" style="display:block;">
+        <g font-family="Inter, Arial, sans-serif">
           <rect x="303" y="431" width="36" height="36" rx="8" fill="#c8b79c"/>
           <text x="321" y="449" dominant-baseline="central" font-size="16" font-weight="800" text-anchor="middle" fill="#141312">MB</text>
           <text x="351" y="445" font-size="22" font-weight="700" fill="#f3f0e9">MATEUSZ BOJAR</text>
@@ -84,7 +89,7 @@ content="index,follow,max-image-preview:large"
             <text x="563" y="606" font-size="26" font-weight="650" fill="#f5f2ed">Creators Connected with Brands</text>
             <text x="563" y="631" font-size="16" fill="#bcb8b2">Building relationships. Creating opportunities.</text>
           </g>
-          <g transform="rotate(-1.4 563 700)">
+          <g>
             <path d="M303 648 H823" stroke="#48423a" stroke-width="1"/>
             <g text-anchor="middle">
               <text x="390" y="684" dominant-baseline="central" font-size="34" font-weight="700" fill="#d6c6ab">5+</text>
@@ -99,6 +104,11 @@ content="index,follow,max-image-preview:large"
             <text x="563" y="762" font-size="13" letter-spacing="1.5" text-anchor="middle" fill="#c8b79c">TRUST. EXPERIENCE. LONG-TERM RELATIONSHIPS.</text>
           </g>
         </g>
+              </svg>
+            </div>
+          </div>
+        </foreignObject>
+        <path d="M270 407 L862 409 L882 774 L274 804 Z" fill="url(#laptop-screen-reflection)" pointer-events="none"/>
       </g>
     </svg>
   </div>
