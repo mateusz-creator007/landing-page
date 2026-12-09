@@ -4388,3 +4388,26 @@ button,a,select{
     background-position: right top !important;
   }
 }
+
+
+/* Soft edge blending on the actual artwork, without modifying the PNG. */
+.hero { background-image: none; isolation: isolate; }
+.hero-artwork {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 0;
+  width: 60%;
+  height: auto;
+  transform: translateY(-50%);
+  display: block;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 17%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 83%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 17%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 83%, transparent);
+  mask-composite: intersect;
+}
+@media (min-width:1921px) { .hero-artwork { width:min(60%,1250px); } }
+@media (max-width:1440px) { .hero-artwork { width:66%; } }
+@media (max-width:1024px) { .hero-artwork { width:78%; top:0; transform:none; } }
+@media (max-width:760px) { .hero-artwork { width:auto; height:460px; max-width:none; } }
