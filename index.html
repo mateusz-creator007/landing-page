@@ -340,17 +340,22 @@ content="index,follow,max-image-preview:large"
     </div>
   </div>
 </nav>
-<main class="hero" id="home">
+<main class="hero" id="home" style="background-image:none!important;">
   <div class="hero-artwork" aria-hidden="true">
-    <img class="hero-artwork-photo" src="obyteraz.png" alt="">
-    <svg class="hero-laptop-overlay" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <!-- Single SVG composite: the old screen is excluded from the photo itself at render time. -->
+    <svg class="hero-artwork-photo hero-laptop-composite" viewBox="0 0 1536 1024" width="1536" height="1024" xmlns="http://www.w3.org/2000/svg" focusable="false" style="display:block;width:100%;height:auto;">
       <defs>
         <clipPath id="laptop-screen-clip"><path d="M270 407 L862 409 L872 591 Q866 594 868 604 Q869 612 877 615 L882 774 L274 804 Z"/></clipPath>
+        <clipPath id="laptop-photo-cutout" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" fill-rule="evenodd" d="M0 0H1536V1024H0Z M270 407 L862 409 L872 591 Q866 594 868 604 Q869 612 877 615 L882 774 L274 804 Z"/></clipPath>
         <linearGradient id="laptop-screen-bg" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#0b1014"/><stop offset=".52" stop-color="#080c10"/><stop offset="1" stop-color="#090e12"/></linearGradient>
         <linearGradient id="laptop-screen-reflection" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#c5d5e0" stop-opacity=".028"/><stop offset=".38" stop-color="#c5d5e0" stop-opacity=".008"/><stop offset="1" stop-color="#000" stop-opacity=".055"/></linearGradient>
         <radialGradient id="laptop-screen-vignette" cx="47%" cy="47%" r="72%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".20"/></radialGradient>
       </defs>
+      <!-- Opaque fallback screen, independent of the dashboard and its transforms. -->
+      <path d="M270 407 L862 409 L872 591 Q866 594 868 604 Q869 612 877 615 L882 774 L274 804 Z" fill="#0b1014"/>
+      <image href="obyteraz.png" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none" clip-path="url(#laptop-photo-cutout)"/>
       <g clip-path="url(#laptop-screen-clip)">
+        <path d="M265 403 L865 405 L887 779 L269 809 Z" fill="#0b1014"/>
         <path d="M265 403 L865 405 L887 779 L269 809 Z" fill="url(#laptop-screen-bg)"/>
         <foreignObject x="0" y="0" width="1536" height="1024" pointer-events="none">
           <div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:1536px;height:1024px;overflow:hidden;">
