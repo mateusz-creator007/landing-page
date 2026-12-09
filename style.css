@@ -4454,7 +4454,7 @@ html { scroll-padding-top: 100px; }
 }
 
 
-/* Editorial creator-first hero: artwork left, clear copy right. */
+/* Editorial creator-first hero: copy left, artwork right. */
 .hero { background-color:#0a0a0b; min-height: max(720px, 100svh); padding:0; }
 .hero .hero-artwork {
   left:0; right:auto; top:50%; transform:translateY(-50%);
@@ -4506,4 +4506,24 @@ html { scroll-padding-top: 100px; }
   .hero-description { font-size:16px; }
   .hero-actions { margin-top:26px; gap:18px; }
   .hero-principles { margin-top:26px; padding-top:17px; gap:10px 15px; }
+}
+
+
+/* Restore the right-hand artwork and bring the copy closer to it. */
+@media (min-width:761px) {
+  .hero .hero-artwork {
+    left:auto; right:0;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 20%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 87%,transparent);
+    mask-image:linear-gradient(to right,transparent,#000 20%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 87%,transparent);
+  }
+  .hero .hero-content {
+    justify-content:flex-start;
+    padding-left:clamp(72px,12vw,192px) !important;
+  }
+  .hero .overlay {
+    background:linear-gradient(90deg,#0a0a0b 0%,rgba(10,10,11,.96) 24%,rgba(10,10,11,.75) 39%,rgba(10,10,11,.2) 53%,transparent 70%);
+  }
+}
+@media (min-width:761px) and (max-width:1024px) {
+  .hero .hero-content { padding-left:clamp(36px,7vw,72px) !important; }
 }
