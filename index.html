@@ -41,7 +41,7 @@ content="index,follow,max-image-preview:large"
 <meta name="twitter:description" content="I help creators find brand deals, negotiate rates and manage campaigns worldwide.">
 <meta name="twitter:image" content="https://mbojar.com/hero-graphic.png">
 
-<link rel="stylesheet" href="style.css?v=20261209-laptop-screen">
+<link rel="stylesheet" href="/style.css?v=20261209-laptop-screen">
 
 <style id="mb-proof-styles">
 .mb-proof{background:radial-gradient(ellipse at 53% 56%,#28221c 0%,#151311 43%,#0b0b0c 83%);color:#f5f3ef;border-top:1px solid #29251f;padding:clamp(64px,7vw,112px) clamp(20px,5vw,70px) clamp(48px,5vw,75px);scroll-margin-top:85px}
@@ -426,7 +426,7 @@ html:not([lang="en"]) .mb-proof .mbp-count strong{font-size:clamp(22px,2.7vw,37p
       </defs>
       <!-- Opaque fallback screen, independent of the dashboard and its transforms. -->
       <path d="M270 407 L862 409 L872 591 Q866 594 868 604 Q869 612 877 615 L882 774 L274 804 Z" fill="#0b1014"/>
-      <image href="obyteraz.png" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none" clip-path="url(#laptop-photo-cutout)"/>
+      <image href="/obyteraz.png" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none" clip-path="url(#laptop-photo-cutout)"/>
       <g clip-path="url(#laptop-screen-clip)">
         <path d="M265 403 L865 405 L887 779 L269 809 Z" fill="#0b1014"/>
         <path d="M265 403 L865 405 L887 779 L269 809 Z" fill="url(#laptop-screen-bg)"/>
@@ -881,8 +881,24 @@ submitButton.textContent=window.mbTranslate("Submit Application");
     requestAnimationFrame(fitLaptop);
     if(remember)try{localStorage.setItem('mb-language',current);}catch{}
   }
-  let saved=null;try{saved=pick(localStorage.getItem('mb-language'));}catch{}
-  const initial=saved||(navigator.languages||[navigator.language]).map(pick).find(Boolean)||'en';
+  // A shared language URL always overrides browser preferences and stored choices.
+  const languageFromPath = pathname => {
+    const match = pathname.match(/^\/(en|es|pt|pl)\/?$/i);
+    return match ? match[1].toLowerCase() : null;
+  };
+  const preferredLanguage = () => {
+    let saved=null;
+    try{saved=pick(localStorage.getItem('mb-language'));}catch{}
+    return saved||(navigator.languages||[navigator.language]).map(pick).find(Boolean)||'en';
+  };
+  const languageForLocation = () => languageFromPath(location.pathname)||preferredLanguage();
+  const updateAddressMetadata = () => {
+    const explicit=languageFromPath(location.pathname);
+    const canonical='https://mbojar.com/'+(explicit||'');
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonical);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content',canonical);
+  };
+  const initial=languageForLocation();
   // Repeated platform rows inherit their original English strings, even after a language switch.
   const originalAdd=window.addPlatform;
   window.addPlatform=function(){
@@ -897,8 +913,22 @@ submitButton.textContent=window.mbTranslate("Submit Application");
     const src=row.querySelectorAll('[placeholder]'),dst=clone.querySelectorAll('[placeholder]');
     src.forEach((el,i)=>{if(dst[i])attributes.set(dst[i],{...(attributes.get(el)||{placeholder:el.getAttribute('placeholder')})});});
   };
-  select.addEventListener('change',()=>apply(select.value,true));
+  select.addEventListener('change',()=>{
+    const lang=pick(select.value)||'en';
+    const target='/'+lang+location.search+location.hash;
+    if(location.pathname!=='/'+lang){
+      try{history.pushState(null,'',target);}
+      catch{location.assign(target);return;}
+    }
+    apply(lang,true);
+    updateAddressMetadata();
+  });
+  window.addEventListener('popstate',()=>{
+    apply(languageForLocation(),false);
+    updateAddressMetadata();
+  });
   apply(initial,false);
+  updateAddressMetadata();
 })();
 </script>
 </body>
