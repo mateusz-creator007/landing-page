@@ -256,13 +256,27 @@ content="index,follow,max-image-preview:large"
 .mb-footer a:focus-visible,.mb-apply .mbc-assurance a:focus-visible{outline:2px solid #c8b79c;outline-offset:3px}
 @media(max-width:560px){.mb-footer .mbf-inner{align-items:flex-start;padding:20px 0 27px}.mb-footer .mbf-brand{flex-direction:column;align-items:flex-start;gap:5px}}
 </style>
+<style id="mb-wordmark-styles">
+/* Editorial wordmark: high-contrast type with a restrained champagne accent. */
+.site-nav .site-brand{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:0;text-decoration:none}
+.mb-wordmark{display:inline-flex;flex-direction:column;align-items:center;gap:5px;width:max-content;white-space:nowrap;line-height:1;font-family:inherit}
+.mb-wordmark .mb-wordmark-name{display:block;color:#f5f2ed;font-size:34px;font-weight:800;letter-spacing:-.055em;line-height:.96}
+.mb-wordmark .mb-wordmark-name>span{color:#c8b79c}
+.mb-wordmark .mb-wordmark-tagline{display:block;color:#c8b79c;font-size:9px;line-height:1.15;font-weight:650;letter-spacing:.135em;text-align:center}
+.site-nav .site-brand:hover .mb-wordmark-name{color:#fff}
+.mb-footer .mbf-brand .mb-wordmark{gap:4px}
+.mb-footer .mbf-brand .mb-wordmark-name{font-size:25px}
+.mb-footer .mbf-brand .mb-wordmark-tagline{font-size:7px;letter-spacing:.12em}
+@media(min-width:1280px){.site-nav .mb-wordmark-name{font-size:38px}.site-nav .mb-wordmark-tagline{font-size:10px}}
+@media(max-width:960px){.site-nav .mb-wordmark-name{font-size:30px}.site-nav .mb-wordmark-tagline{font-size:8px}.site-nav .mb-wordmark{gap:4px}}
+@media(max-width:360px){.site-nav .mb-wordmark-name{font-size:28px}.site-nav .mb-wordmark-tagline{font-size:7.5px}}
+</style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation">
   <div class="site-nav-inner">
     <a class="site-brand" href="#home" aria-label="MBojar home">
-      <span class="site-brand-mark" aria-hidden="true">MB</span>
-      <span class="site-brand-name">MBojar<span>.</span></span>
+      <span class="mb-wordmark" aria-hidden="true"><span class="mb-wordmark-name">MBOJAR<span>.</span></span><span class="mb-wordmark-tagline">CREATOR PARTNERSHIPS</span></span>
     </a>
     <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open navigation">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -506,7 +520,7 @@ content="index,follow,max-image-preview:large"
       <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></div>
 
     </form></div></div></section>
-<footer class="mb-footer"><div class="mbf-inner"><div class="mbf-brand"><strong>MBojar<span>.</span></strong><span>Mateusz Bojar · Creator Partnerships</span></div><a href="mailto:mateusz@mbojar.com">Contact <span aria-hidden="true">↗</span></a></div></footer>
+<footer class="mb-footer"><div class="mbf-inner"><div class="mbf-brand"><span class="mb-wordmark"><span class="mb-wordmark-name">MBOJAR<span>.</span></span><span class="mb-wordmark-tagline">CREATOR PARTNERSHIPS</span></span><span>Mateusz Bojar</span></div><a href="mailto:mateusz@mbojar.com">Contact <span aria-hidden="true">↗</span></a></div></footer>
 
 
 <script>
