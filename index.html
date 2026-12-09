@@ -93,6 +93,27 @@ content="index,follow,max-image-preview:large"
 .mb-proof a:focus-visible,.mb-proof summary:focus-visible{outline:2px solid #d6c6ab;outline-offset:3px}
 @media(max-width:760px){.mb-proof{padding:58px 20px 52px}.mb-proof-header{margin-bottom:28px}.mb-proof-grid{grid-template-columns:minmax(0,1fr);gap:18px}.mb-proof-identity{padding:16px;gap:10px}.mb-proof-body{padding:18px}.mb-proof-repeat{grid-template-columns:100px minmax(0,1fr);gap:12px;padding:12px}.mb-proof-repeat>.mb-proof-link{grid-column:1/-1;margin:0;padding:8px 4px 2px}.mb-proof-repeat-copy .mb-proof-kicker{font-size:9px;letter-spacing:.6px;gap:5px}.mb-proof-repeat-copy .mb-proof-kicker>span{width:12px}.mb-proof-repeat-copy p{font-size:12px}.mb-proof-repeat h3{overflow-wrap:anywhere}.mb-proof-avatar{width:38px;height:38px}.mb-proof-brand{font-size:11px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){.mb-proof-thumbnail img,.mb-proof-repeat-thumb img{transition:none}}
+
+/* Editorial creator portfolio — isolated from the hero and other sections. */
+.mb-proof{background:radial-gradient(ellipse at 75% 0%,#1b1814 0%,#0d0d0e 43%,#0a0a0b 76%);padding-top:clamp(64px,7vw,104px);border-top:1px solid #302b24}
+.mb-proof-header{max-width:none;display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:clamp(25px,6vw,90px);margin-bottom:38px}
+.mb-proof .mb-proof-header h2{margin-bottom:0;font-size:clamp(38px,4.7vw,68px)}
+.mb-proof-header>p{max-width:490px;padding-bottom:4px}
+.mb-proof-grid{gap:26px}
+.mb-proof-card{border-radius:16px;background:linear-gradient(145deg,#191817,#101011 70%);border-color:#39332c}
+.mb-proof-identity{padding:21px 24px}
+.mb-proof-avatar{width:52px;height:52px;border:1px solid #625748}
+.mb-proof .mb-proof-identity h3{font-size:21px}
+.mb-proof-brand{background:#24211c;border-color:#494034;border-radius:6px}
+.mb-proof-thumbnail{margin:0 12px;border-radius:9px;aspect-ratio:16/9}
+.mb-proof-thumbnail img{object-fit:cover}
+.mb-proof-body{padding:23px 24px 20px;gap:12px}
+.mb-proof-credit{background:#1d1b18;border:1px solid #3e362b;border-left:2px solid #c8b79c;padding:15px 17px}
+.mb-proof-credit blockquote{font-size:16px}
+.mb-proof-link{justify-content:flex-start;gap:8px}
+.mb-proof-repeat{border-radius:12px;background:#141312}
+.mb-proof-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media(max-width:760px){.mb-proof-header{grid-template-columns:1fr;gap:16px;margin-bottom:26px}.mb-proof-identity{padding:16px}.mb-proof-avatar{width:42px;height:42px}.mb-proof .mb-proof-identity h3{font-size:18px}.mb-proof-thumbnail{margin:0 8px}.mb-proof-body{padding:18px 16px}.mb-proof-archive-grid{grid-template-columns:1fr}.mb-proof-grid{gap:18px}}
 </style>
 </head>
 <body>
@@ -188,32 +209,28 @@ content="index,follow,max-image-preview:large"
 
 <section class="mb-proof" id="proofs" aria-labelledby="mb-proof-heading">
   <div class="mb-proof-inner">
-    <header class="mb-proof-header">
-      <div class="mb-proof-kicker"><span></span> SELECTED CREATOR PARTNERSHIPS</div>
-      <h2 id="mb-proof-heading">Established creators.<br><span>Real brand partnerships.</span></h2>
-      <p>We've worked with established YouTube creators on international brand campaigns. Explore real collaborations and see how our work has been credited in their video descriptions.</p>
-    </header>
+    <header class="mb-proof-header"><div><div class="mb-proof-kicker"><span></span> OUR TRACK RECORD</div><h2 id="mb-proof-heading">Real creators.<br><span>Real partnerships.</span></h2></div><p>From established YouTube channels to international brand campaigns, our work speaks for itself. Explore selected collaborations and see Mateusz Bojar credited in the original video descriptions.</p></header>
     <div class="mb-proof-grid"><article class="mb-proof-card">
   <div class="mb-proof-identity"><img class="mb-proof-avatar" src="degenerocity.jpg" loading="lazy" decoding="async" alt=""><div><h3>Degenerocity</h3><p>2.64M subscribers <span aria-hidden="true">·</span> YouTube</p></div><span class="mb-proof-brand">Temu</span></div>
   <a class="mb-proof-thumbnail" href="https://www.youtube.com/watch?v=iK6X7cQ8pA8" target="_blank" rel="noopener noreferrer" aria-label="Watch Degenerocity's original YouTube video"><img src="https://i.ytimg.com/vi/iK6X7cQ8pA8/hqdefault.jpg" alt="Horror Movie Characters I can Beat AGAIN" loading="lazy" decoding="async" width="480" height="360"><span class="mb-proof-play"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span></a>
-  <div class="mb-proof-body"><div class="mb-proof-meta">SPONSORED INTEGRATION <span>·</span> October 2023</div><h4>Horror Movie Characters I can Beat AGAIN</h4>
-    <div class="mb-proof-credit"><div class="mb-proof-credit-label"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg> CREDIT IN THE VIDEO DESCRIPTION</div><blockquote>(adspay tv - Mateusz Bojar)</blockquote></div>
-    <a class="mb-proof-link" href="https://www.youtube.com/watch?v=iK6X7cQ8pA8" target="_blank" rel="noopener noreferrer">View original video &amp; description <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+  <div class="mb-proof-body"><div class="mb-proof-meta">BRAND COLLABORATION <span>·</span> October 2023</div><h4>Horror Movie Characters I can Beat AGAIN</h4>
+    <div class="mb-proof-credit"><div class="mb-proof-credit-label"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg> PUBLIC CREDIT · VIDEO DESCRIPTION</div><blockquote>(adspay tv - Mateusz Bojar)</blockquote></div>
+    <a class="mb-proof-link" href="https://www.youtube.com/watch?v=iK6X7cQ8pA8" target="_blank" rel="noopener noreferrer">View on YouTube <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
 </article>
 <article class="mb-proof-card">
   <div class="mb-proof-identity"><img class="mb-proof-avatar" src="proof1.jpg" loading="lazy" decoding="async" alt=""><div><h3>TheWhat Show</h3><p>206K subscribers <span aria-hidden="true">·</span> YouTube</p></div><span class="mb-proof-brand">War Thunder</span></div>
   <a class="mb-proof-thumbnail" href="https://www.youtube.com/watch?v=M3_xnYZU4qE" target="_blank" rel="noopener noreferrer" aria-label="Watch TheWhat Show's original YouTube video"><img src="https://i.ytimg.com/vi/M3_xnYZU4qE/hqdefault.jpg" alt="The Dark &amp; Disturbing World of Gmod ARGs" loading="lazy" decoding="async" width="480" height="360"><span class="mb-proof-play"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span></a>
-  <div class="mb-proof-body"><div class="mb-proof-meta">SPONSORED INTEGRATION <span>·</span> November 2023</div><h4>The Dark &amp; Disturbing World of Gmod ARGs</h4>
-    <div class="mb-proof-credit"><div class="mb-proof-credit-label"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg> CREDIT IN THE VIDEO DESCRIPTION</div><blockquote>(adspay tv - Mateusz Bojar)</blockquote></div>
-    <a class="mb-proof-link" href="https://www.youtube.com/watch?v=M3_xnYZU4qE" target="_blank" rel="noopener noreferrer">View original video &amp; description <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+  <div class="mb-proof-body"><div class="mb-proof-meta">BRAND COLLABORATION <span>·</span> November 2023</div><h4>The Dark &amp; Disturbing World of Gmod ARGs</h4>
+    <div class="mb-proof-credit"><div class="mb-proof-credit-label"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg> PUBLIC CREDIT · VIDEO DESCRIPTION</div><blockquote>(adspay tv - Mateusz Bojar)</blockquote></div>
+    <a class="mb-proof-link" href="https://www.youtube.com/watch?v=M3_xnYZU4qE" target="_blank" rel="noopener noreferrer">View on YouTube <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
 </article></div>
     <article class="mb-proof-repeat">
       <a class="mb-proof-repeat-thumb" href="https://www.youtube.com/watch?v=o4xYSiwBmuY" target="_blank" rel="noopener noreferrer" aria-label="Watch Degenerocity's War Thunder collaboration"><img src="https://i.ytimg.com/vi/o4xYSiwBmuY/hqdefault.jpg" loading="lazy" decoding="async" alt="The Weirdness of Tubi Movies" width="480" height="360"><span class="mb-proof-play"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span></a>
       <div class="mb-proof-repeat-copy"><div class="mb-proof-kicker"><span></span> REPEAT COLLABORATION</div><h3>Degenerocity <span>×</span> War Thunder</h3><p>The Weirdness of Tubi Movies · September 2023</p></div>
       <a class="mb-proof-link" href="https://www.youtube.com/watch?v=o4xYSiwBmuY" target="_blank" rel="noopener noreferrer">View original video <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
     </article>
-    <p class="mb-proof-note">Subscriber figures and description credits are from archived campaign materials. Open the original videos to view their current details.</p>
-    <details class="mb-proof-archive"><summary>View archived campaign references</summary><div class="mb-proof-archive-grid"><img src="brandcreator.png" alt="Archived Degenerocity campaign reference with Temu and War Thunder" loading="lazy" decoding="async"><img src="war-thunder-proof.png" alt="Archived TheWhat Show War Thunder campaign reference" loading="lazy" decoding="async"></div></details>
+    <p class="mb-proof-note">Subscriber counts shown are historical reference figures. Public video links are provided so you can explore the original collaborations.</p>
+    <details class="mb-proof-archive"><summary>View archived campaign evidence</summary><div class="mb-proof-archive-grid"><img src="brandcreator.png" alt="Archived Degenerocity campaign reference with Temu and War Thunder" loading="lazy" decoding="async"><img src="war-thunder-proof.png" alt="Archived TheWhat Show War Thunder campaign reference" loading="lazy" decoding="async"></div></details>
   </div>
 </section>
 
