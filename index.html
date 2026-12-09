@@ -176,6 +176,52 @@ content="index,follow,max-image-preview:large"
 @media(max-width:900px){.mb-how .mbh-inner{grid-template-columns:minmax(0,1fr);max-width:720px;gap:30px}.mb-how .mbh-header p{max-width:560px}.mb-how .mbh-header h2{font-size:clamp(36px,6vw,52px)}}
 @media(max-width:560px){#how-it-works.mb-how{padding:42px 20px 48px}.mb-how .mbh-inner{padding-top:27px;gap:24px}.mb-how .mbh-header h2{font-size:clamp(33px,9vw,42px);margin:14px 0}.mb-how .mbh-header p{font-size:15px}.mb-how .mbh-trust{margin-top:17px}.mb-how .mbh-step{grid-template-columns:23px 34px minmax(0,1fr);padding:14px 12px;gap:9px}.mb-how .mbh-icon{width:34px;height:34px}.mb-how .mbh-icon svg{width:18px;height:18px}.mb-how .mbh-index{font-size:12px;line-height:34px}.mb-how .mbh-copy h3{font-size:17px}.mb-how .mbh-copy p{font-size:14px}}
 </style>
+<style id="mb-final-styles">
+.mb-alt,.mb-apply{background:#0a0a0b;color:#f5f3ef;padding:clamp(35px,5vw,68px) clamp(20px,6vw,92px);scroll-margin-top:85px}
+.mb-alt *,.mb-apply *{box-sizing:border-box}
+.mb-alt .mba-inner,.mb-apply .mbc-inner{max-width:1220px;margin:0 auto}
+.mb-alt .mba-inner{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(28px,5vw,78px);align-items:start;border-top:1px solid #39342c;padding-top:clamp(30px,4vw,48px)}
+.mba-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:1.9px;font-weight:700;color:#c8b79c}
+.mba-eyebrow>span{width:24px;height:1px;background:#c8b79c;flex:none}
+.mb-alt .mba-heading h2,.mb-apply .mbc-header h2{color:#f5f3ef;font-weight:750;line-height:1.08;letter-spacing:-.05em;text-transform:none;text-shadow:none;margin:17px 0 0}
+.mb-alt .mba-heading h2{font-size:clamp(29px,3.3vw,46px)}
+.mb-alt .mba-heading h2 span,.mb-apply .mbc-header h2 span{color:#c8b79c}
+.mb-alt .mba-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:15px;background:#131314;border:1px solid #39342c;border-radius:12px;padding:22px}
+.mb-alt .mba-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid #504639;background:#201c18;color:#c8b79c;border-radius:9px}
+.mb-alt .mba-icon svg{width:24px;height:24px}
+.mb-alt .mba-copy h3{margin:0 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.025em;font-weight:700;color:#f5f3ef;text-transform:none}
+.mb-alt .mba-copy p{font-size:14px;line-height:1.7;color:#bdb7ae;margin:0}
+.mb-alt .mba-note{display:flex;align-items:flex-start;gap:9px;border-top:1px solid #39342c;padding-top:14px;margin-top:15px;color:#c8b79c}
+.mb-alt .mba-note svg{flex:none;margin-top:3px}
+.mb-alt .mba-note p{font-size:13px;color:#c6bfb4}
+.mb-alt .mba-note strong{color:#e0d1bb;font-weight:650}
+#contact.mb-apply{background:radial-gradient(ellipse at 18% 40%,#c8b79c0b,transparent 58%),#0a0a0b;padding-bottom:clamp(60px,8vw,112px)}
+.mb-apply .mbc-inner{border-top:1px solid #39342c;padding-top:clamp(36px,5vw,65px);display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(28px,5vw,78px);align-items:start}
+.mb-apply .mbc-header h2{font-size:clamp(42px,5.3vw,72px);margin-bottom:20px}
+.mb-apply .mbc-header p{margin:0;max-width:390px;color:#b4b1ac;font-size:16px;line-height:1.75}
+.mb-apply .mbc-assurance{display:flex;gap:9px;align-items:center;color:#c8b79c;font-size:13px;font-weight:600;line-height:1.5;margin-top:24px}
+.mb-apply .mbc-assurance svg{flex:none}
+.mb-apply .mbc-panel{background:#131314;border:1px solid #39342c;border-radius:14px;padding:clamp(20px,3vw,34px);min-width:0}
+.mb-apply .contact-form{width:100%;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 16px;margin:0;text-align:left}
+.mb-apply .contact-form>*{grid-column:1/-1;min-width:0}
+.mb-apply .contact-form>.contact-field:nth-of-type(1),.mb-apply .contact-form>.contact-field:nth-of-type(2){grid-column:auto}
+.mb-apply .contact-field{gap:8px;min-width:0}
+.mb-apply .contact-field label{font-size:12px;letter-spacing:.025em;font-weight:650;text-transform:none;color:#dfd7ca}
+.mb-apply .contact-field input,.mb-apply .contact-field select,.mb-apply .contact-field textarea{width:100%;min-height:48px;border:1px solid #494137;border-radius:8px;background:#0e0e0f;box-shadow:none;padding:12px 13px;color:#f5f3ef;font-size:14px;font-family:inherit;color-scheme:dark;outline:none}
+.mb-apply .contact-field textarea{min-height:110px;resize:vertical}
+.mb-apply .contact-field input::placeholder,.mb-apply .contact-field textarea::placeholder{color:#9e9991}
+.mb-apply .contact-field input:focus,.mb-apply .contact-field select:focus,.mb-apply .contact-field textarea:focus{border-color:#c8b79c;box-shadow:0 0 0 2px #c8b79c25}
+.mb-apply .platform-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin:0}
+.mb-apply .platform-row+.platform-row{margin-top:13px;padding-top:13px;border-top:1px solid #33302b}
+.mb-apply .add-platform{width:fit-content;min-height:38px;justify-self:start;margin:0;padding:9px 13px;border:1px solid #514738;background:#1d1a16;color:#c8b79c;border-radius:8px;font-size:13px;font-weight:650;box-shadow:none}
+.mb-apply .contact-submit{min-height:52px;margin:0;border:1px solid #d5c2a5;border-radius:9px;background:#c8b79c;color:#151311;box-shadow:none;font-size:14px;font-weight:750;letter-spacing:.02em;text-transform:none}
+.mb-apply .contact-submit:hover:not(:disabled){background:#dfcdb0}
+.mb-apply .add-platform:hover{background:#2a251e}
+.mb-apply .add-platform:focus-visible,.mb-apply .contact-submit:focus-visible{outline:2px solid #e1c7a2;outline-offset:3px}
+.mb-apply .contact-form-status{margin:0}
+@media(max-width:900px){.mb-alt .mba-inner,.mb-apply .mbc-inner{grid-template-columns:minmax(0,1fr);max-width:720px;gap:26px}.mb-apply .mbc-header p{max-width:560px}}
+@media(max-width:560px){.mb-alt,.mb-apply{padding:30px 20px 46px}.mb-alt .mba-inner,.mb-apply .mbc-inner{padding-top:27px;gap:22px}.mb-alt .mba-heading h2{font-size:32px}.mb-alt .mba-card{padding:16px;grid-template-columns:36px minmax(0,1fr);gap:11px}.mb-alt .mba-icon{width:36px;height:36px}.mb-alt .mba-copy h3{font-size:17px}.mb-apply .mbc-header h2{font-size:44px;margin:14px 0}.mb-apply .mbc-header p{font-size:15px}.mb-apply .mbc-panel{padding:17px}.mb-apply .contact-form{grid-template-columns:minmax(0,1fr);gap:16px}.mb-apply .contact-form>*{grid-column:1/-1!important}.mb-apply .platform-row{grid-template-columns:minmax(0,1fr)!important;gap:13px}.mb-apply .contact-field input,.mb-apply .contact-field select,.mb-apply .contact-field textarea{font-size:16px}.mb-apply .add-platform{min-height:44px}}
+</style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation">
@@ -299,120 +345,19 @@ content="index,follow,max-image-preview:large"
 <!-- ALTERNATIVE CONTRACT PROCESS SECTION -->
 <!-- ===================================== -->
 
-<section class="contract-alternative-section">
-
-  <div class="contract-alternative">
-
-    <div class="contract-alternative-heading">
-
-      <span class="contract-eyebrow">
-        Alternative when required
-      </span>
-
-      <h3>
-        When Direct Contracts<br>
-        <span>Aren't Possible.</span>
-      </h3>
-
-    </div>
-
-
-    <div class="contract-alternative-card">
-
-      <!-- ICON -->
-      <div class="contract-alternative-icon" aria-hidden="true">
-
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M12 3L19 6V11C19 15.4 16.2 19.3 12 21C7.8 19.3 5 15.4 5 11V6L12 3Z"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linejoin="round"
-          />
-
-          <path
-            d="M9 12L11 14L15.5 9.5"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-
-      </div>
-
-
-      <!-- MAIN CONTENT -->
-      <div class="contract-alternative-content">
-
-        <p class="contract-alternative-intro">
-          Most collaborations happen directly between you and the brand.
-        </p>
-
-        <p>
-          Some brands prefer working with a single representative instead of
-          signing separate agreements with every creator. When that's the case,
-          I handle the contract process so you don't miss valuable partnership
-          opportunities.
-        </p>
-
-      </div>
-
-
-      <!-- TRANSPARENCY NOTE -->
-      <div class="contract-transparency-note">
-
-        <span class="contract-note-icon">
-          ✓
-        </span>
-
-        <p>
-          <strong>
-            You'll always receive the original signed agreement,
-          </strong>
-
-          <span>
-            and remain fully informed throughout the collaboration.
-          </span>
-        </p>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
+<section class="mb-alt" aria-labelledby="mba-title"><div class="mba-inner">
+<div class="mba-heading"><div class="mba-eyebrow"><span></span> ALTERNATIVE WHEN REQUIRED</div><h2 id="mba-title">When direct contracts<br><span>aren't possible.</span></h2></div>
+<div class="mba-card"><div class="mba-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6z"/><path d="m9 12 2 2 4.5-4.5"/></svg></div><div class="mba-copy"><h3>Most collaborations happen directly between you and the brand.</h3><p>Some brands prefer working with a single representative instead of signing separate agreements with every creator. When that's the case, I handle the contract process so you don't miss valuable partnership opportunities.</p><div class="mba-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><p><strong>You'll always receive the original signed agreement,</strong> and remain fully informed throughout the collaboration.</p></div></div></div>
+</div></section>
 
 
 <!-- ===================================== -->
 <!-- CREATOR APPLICATION -->
 <!-- ===================================== -->
 
-<section class="contact-section" id="contact">
-
-  <div class="contact-left">
-
-    <span class="contact-label">
-      CREATOR APPLICATION
-    </span>
-
-    <h2>
-      LET'S TALK
-    </h2>
-
-    <p class="contact-text">
-      Tell us about your content and choose the platforms you want to submit.
-      If your profile matches a brand opportunity, we'll connect you directly
-      by email.
-    </p>
-
-
-    <form class="contact-form"
+<section class="mb-apply" id="contact" aria-labelledby="mbc-title"><div class="mbc-inner">
+<header class="mbc-header"><div class="mba-eyebrow"><span></span> CREATOR APPLICATION</div><h2 id="mbc-title">Let's <span>talk.</span></h2><p>Tell us about your content and choose the platforms you want to submit. If your profile matches a brand opportunity, we'll connect you directly by email.</p><div class="mbc-assurance"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Direct introductions. No upfront fees.</div></header>
+<div class="mbc-panel"><form class="contact-form"
       id="creator-application-form"
       action="https://formspree.io/f/xlgqwnpa"
       method="POST">
@@ -528,11 +473,7 @@ content="index,follow,max-image-preview:large"
 
       <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></div>
 
-    </form>
-
-  </div>
-
-</section>
+    </form></div></div></section>
 
 
 <script>
