@@ -396,14 +396,14 @@ html:not([lang="en"]) .mb-proof .mbp-count strong{font-size:clamp(22px,2.7vw,37p
 <body>
 <nav class="site-nav" aria-label="Main navigation">
   <div class="site-nav-inner">
-    <a class="site-brand" href="#home" aria-label="MBojar home">
+    <a class="site-brand" href="/" data-home-link aria-label="MBojar home">
       <span class="mb-wordmark" aria-hidden="true"><span class="mb-wordmark-name">MBOJAR<span>.</span></span><span class="mb-wordmark-tagline">INFLUENCER MARKETING</span></span>
     </a>
     <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open navigation">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <div class="site-nav-links" id="site-nav-links">
-      <a href="#home">Home</a>
+      <a href="/" data-home-link>Home</a>
       <a href="#proofs">My Work</a>
       
       <a href="#how-it-works">How I Work</a>
@@ -898,6 +898,24 @@ submitButton.textContent=window.mbTranslate("Submit Application");
     document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonical);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content',canonical);
   };
+  const homeAddress = () => location.pathname + location.search;
+  const syncHomeLinks = () => {
+    document.querySelectorAll('[data-home-link]').forEach(link=>link.setAttribute('href',homeAddress()));
+  };
+  const cleanHomeHash = () => {
+    if(location.hash==='#home'){
+      history.replaceState(history.state,'',homeAddress());
+      window.scrollTo(0,0);
+    }
+    syncHomeLinks();
+  };
+  document.querySelectorAll('[data-home-link]').forEach(link=>link.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(location.hash)history.pushState(null,'',homeAddress());
+    window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }));
+  cleanHomeHash();
   const initial=languageForLocation();
   // Repeated platform rows inherit their original English strings, even after a language switch.
   const originalAdd=window.addPlatform;
@@ -915,20 +933,23 @@ submitButton.textContent=window.mbTranslate("Submit Application");
   };
   select.addEventListener('change',()=>{
     const lang=pick(select.value)||'en';
-    const target='/'+lang+location.search+location.hash;
+    const target='/'+lang+location.search+(location.hash==='#home'?'':location.hash);
     if(location.pathname!=='/'+lang){
       try{history.pushState(null,'',target);}
       catch{location.assign(target);return;}
     }
     apply(lang,true);
+    cleanHomeHash();
     updateAddressMetadata();
   });
   window.addEventListener('popstate',()=>{
+    cleanHomeHash();
     apply(languageForLocation(),false);
     updateAddressMetadata();
   });
   apply(initial,false);
   updateAddressMetadata();
+  window.addEventListener('hashchange',cleanHomeHash);
 })();
 </script>
 </body>
