@@ -91,6 +91,45 @@ content="index,follow,max-image-preview:large"
 .mb-network .mbn-bottom>a:hover{background:#24201b;border-color:#8c7c64;text-decoration:none}
 @media(max-width:560px){.mb-network .mbn-body{padding:17px}.mb-network .mbn-stats .mbn-views strong{font-size:32px}.mb-network .mbn-stats .mbn-views span{font-size:12px}}
 @media(max-width:360px){.mb-network .mbn-body{padding:13px}.mb-network .mbn-stats .mbn-views{padding:0 9px}.mb-network .mbn-stats .mbn-views strong{font-size:27px}.mb-network .mbn-stats .mbn-views span{font-size:10px}}
+
+/* Visual hierarchy: featured partnerships lead, extended network supports. */
+.mb-proof .mbp-inner{max-width:1320px}
+.mb-proof .mbp-header{max-width:940px}
+.mb-proof .mbp-eyebrow{font-size:12px;letter-spacing:2px}
+.mb-proof .mbp-header h2{font-size:clamp(44px,5.8vw,82px);line-height:1.04}
+.mb-proof .mbp-header p{font-size:clamp(16px,1.4vw,18px)}
+.mb-proof .mbp-count strong{font-size:clamp(29px,3.3vw,46px)}
+.mb-proof .mbp-secondary .mbp-count strong{font-size:clamp(25px,2.6vw,36px)}
+.mb-proof .mbp-count span,.mb-proof .mbp-secondary .mbp-count span{font-size:10px;letter-spacing:.65px;color:#d0c8bb}
+.mb-proof .mbp-stats{font-size:11px;color:#d0c8bb;white-space:normal;gap:8px}
+.mb-proof .mbp-stats strong{font-size:clamp(20px,2.1vw,30px)}
+.mb-proof .mbp-film h4{font-size:14px;color:#d0cbc3}
+.mb-proof .mbp-credit-top{font-size:11px;line-height:1.4}
+.mb-network .mbn-inner{max-width:1040px}
+.mb-network .mbn-header h2{font-size:clamp(27px,3.2vw,40px);line-height:1.15}
+.mb-network .mbn-header{margin-bottom:24px;padding-top:28px}
+.mb-network .mbn-grid{gap:18px}
+.mb-network .mbn-card:nth-child(-n+2){grid-column:span 2}
+.mb-network .mbn-card:nth-child(4){grid-column:2/span 2}
+.mb-network .mbn-card:nth-child(5){grid-column:4/span 2}
+.mb-network .mbn-body{padding:16px;gap:12px}
+.mb-network .mbn-identity h3{font-size:21px}
+.mb-network .mbn-stats .mbn-views strong{font-size:clamp(26px,2.3vw,32px)}
+@media(max-width:900px){
+.mb-network .mbn-card,.mb-network .mbn-card:nth-child(-n+2),.mb-network .mbn-card:nth-child(4){grid-column:span 1}
+.mb-network .mbn-card:nth-child(5){grid-column:1/-1;width:calc((100% - 18px)/2);justify-self:center}
+}
+@media(max-width:560px){
+.mb-proof .mbp-header h2{font-size:clamp(36px,9vw,49px)}
+.mb-proof .mbp-eyebrow{font-size:10px;letter-spacing:1.15px}
+.mb-proof .mbp-count strong,.mb-proof .mbp-secondary .mbp-count strong{font-size:29px}
+.mb-proof .mbp-count span,.mb-proof .mbp-secondary .mbp-count span{font-size:9px;letter-spacing:.25px}
+.mb-proof .mbp-stats strong{font-size:24px}
+.mb-network .mbn-card:nth-child(5){grid-column:span 1;width:100%}
+.mb-network .mbn-header h2{font-size:29px}
+.mb-network .mbn-stats .mbn-views strong{font-size:29px}
+}
+@media(max-width:360px){.mb-proof .mbp-count strong,.mb-proof .mbp-secondary .mbp-count strong{font-size:25px}.mb-proof .mbp-count span,.mb-proof .mbp-secondary .mbp-count span{font-size:8px}.mb-network .mbn-body{padding:13px}.mb-network .mbn-stats .mbn-views strong{font-size:27px}}
 </style>
 </head>
 <body>
