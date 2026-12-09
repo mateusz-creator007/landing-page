@@ -4527,3 +4527,9 @@ html { scroll-padding-top: 100px; }
 @media (min-width:761px) and (max-width:1024px) {
   .hero .hero-content { padding-left:clamp(36px,7vw,72px) !important; }
 }
+
+
+/* SVG content over the laptop display, scaled with the unmodified photo. */
+.hero .hero-artwork { height:auto; }
+.hero-artwork-photo { display:block; width:100%; height:auto; }
+.hero-laptop-overlay { display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
