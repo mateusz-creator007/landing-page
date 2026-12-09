@@ -41,34 +41,34 @@ content="index,follow,max-image-preview:large"
 <meta name="twitter:description" content="Join a curated network of verified creators and receive direct collaboration opportunities from trusted global brands.">
 <meta name="twitter:image" content="https://mbojar.com/hero-graphic.png">
 
-<link rel="stylesheet" href="style.css?v=20261209-edge-blend">
+<link rel="stylesheet" href="style.css?v=20261209-navigation">
 
 </head>
 <body>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+    <a class="site-brand" href="#home" aria-label="MBojar home">
+      <span class="site-brand-mark" aria-hidden="true">MB</span>
+      <span class="site-brand-name">MBojar<span>.</span></span>
+    </a>
+    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open navigation">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="site-nav-links" id="site-nav-links">
+      <a href="#home">Home</a>
+      <a href="#proofs">Success Stories</a>
+      <a href="#creators">Creator Network</a>
+      <a href="#how-it-works">How It Works</a>
+      <a class="site-nav-cta" href="#contact">Join the Network <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</nav>
 <main class="hero" id="home">
 
 <img class="hero-artwork" src="obyteraz.png" alt="" aria-hidden="true">
 <div class="overlay"></div>
 
-<nav class="nav">
 
-<a href="#home" class="brand">
-
-<div class="logo-mark">MB</div>
-
-<div class="brand-name">
-<strong>MBojar</strong>
-</div>
-
-</a>
-
-<div class="nav-links">
-<a href="#proofs">Proof</a>
-<a href="#how-it-works">How It Works</a>
-<a href="#contact">Contact</a>
-</div>
-
-</nav>
 
 <section class="hero-content">
 
@@ -202,7 +202,7 @@ aria-label="Open collaboration"
 
 </section>
 
-<section class="creator-showcase-image">
+<section class="creator-showcase-image" id="creators">
 
   <img src="morem.png" loading="lazy" decoding="async" alt="Creator collaboration cards" />
 
@@ -598,5 +598,21 @@ submitButton.textContent=old;
 }
 </script>
 
+<script>
+(() => {
+  const nav = document.querySelector('.site-nav');
+  const toggle = nav.querySelector('.site-menu-toggle');
+  const links = nav.querySelector('.site-nav-links');
+  const close = () => { toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Open navigation'); nav.classList.remove('is-open'); };
+  toggle.addEventListener('click', () => {
+    if (nav.classList.contains('is-open')) { close(); return; }
+    nav.classList.add('is-open'); toggle.setAttribute('aria-expanded','true'); toggle.setAttribute('aria-label','Close navigation');
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && nav.classList.contains('is-open')) { close(); toggle.focus(); } });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) close(); });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', close);
+})();
+</script>
 </body>
 </html>
