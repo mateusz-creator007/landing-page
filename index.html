@@ -44,126 +44,106 @@ content="index,follow,max-image-preview:large"
 <link rel="stylesheet" href="style.css?v=20260722-2">
 
 <style>
-/* The existing photograph remains untouched. A live HTML screen follows its geometry. */
-.hero-brand-screen{position:absolute;z-index:1;pointer-events:none;transform-origin:0 0;width:600px;height:400px;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,#172b44 0%,#0b121e 45%,#080d13 100%);color:#f4f7fc;font-family:Inter,Arial,sans-serif;padding:26px 28px 24px;box-sizing:border-box;visibility:hidden}
-.hero-brand-screen *{box-sizing:border-box}
-.hbs-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:1.6px;color:#aabbd0;font-weight:700}
-.hbs-mark{font-size:17px;font-weight:900;letter-spacing:-.7px;color:white}
-.hbs-heading{font-size:29px;letter-spacing:-1.1px;font-weight:800;line-height:1.12;margin:18px 0 7px}
-.hbs-sub{font-size:13px;color:#a6b8cb;margin:0 0 20px}
-.hbs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.hbs-card{height:94px;border:1px solid #293a4c;border-radius:9px;background:linear-gradient(145deg,#172231,#101822);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;white-space:nowrap}
-.hbs-logo{display:flex;align-items:center;justify-content:center;gap:6px;font-size:20px;font-weight:800;letter-spacing:-.7px}
-.hbs-logo svg{width:26px;height:26px;flex-shrink:0}
-.hbs-category{font-size:10px;color:#a6b8cb;letter-spacing:.25px}
-.hbs-foot{margin-top:17px;text-align:center;color:#8da2b9;font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
+/* MBojar preview: one stable photograph, independent HTML content and screen. */
+.hero.hero-v2{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(660px,92svh,940px)!important;padding:112px max(5vw,36px) 76px!important;background:radial-gradient(ellipse at 70% 40%,#101924 0%,#090c11 45%,#050505 77%)!important;overflow:hidden}
+.hero.hero-v2::after{height:65px;z-index:3;background:linear-gradient(transparent,#050505);pointer-events:none}
+.hero-v2 .nav{position:absolute!important;left:max(5vw,36px)!important;right:max(5vw,36px);top:26px!important;display:flex;justify-content:space-between;align-items:center;padding:0!important;z-index:4}
+.hero-v2 .brand{gap:11px!important;padding:0!important;background:none;box-shadow:none;backdrop-filter:none;text-decoration:none}
+.hero-v2 .logo-mark{width:43px!important;height:43px!important;font-size:17px!important;border-radius:11px!important;box-shadow:none;background:#101824;border:1px solid #29394e}
+.hero-v2 .brand-name strong{font-size:25px!important;letter-spacing:-.055em}
+.hero-v2 .nav-links{display:flex;align-items:center;gap:26px}
+.hero-v2 .nav-links a{font-size:13px;font-weight:600;color:#b9c0cc;text-decoration:none}
+.hero-v2 .nav-links a:hover{color:#fff}
+.hero-v2 .nav-links .nav-contact{border:1px solid #384454;border-radius:7px;padding:10px 15px;color:#fff}
+.hero-v2 .hero-content{position:relative;z-index:3;display:block;min-height:0!important;width:43%;max-width:640px;padding:0!important}
+.hero-v2 .left{width:100%;max-width:none}
+.hero-v2 .eyebrow{display:flex;align-items:center;gap:9px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#a8bedf;letter-spacing:.13em;font-size:11px;line-height:1.5;margin:0 0 23px}
+.hero-v2 .eyebrow::before{content:"";width:20px;height:1px;background:#7699c8;flex:none}
+.hero-v2 h1{font-size:clamp(42px,4.35vw,76px)!important;line-height:1.04;letter-spacing:-.055em!important;font-weight:760;margin:0 0 24px;color:#f5f6f9}
+.hero-v2 h1 span{display:block;color:#a8c7ef;-webkit-text-fill-color:currentColor;background:none}
+.hero-v2 .subtext{display:block;margin:0;max-width:430px;font-size:clamp(15px,1.3vw,19px)!important;line-height:1.65;font-weight:400;color:#bcc4d0}
+.hero-v2 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px 22px;margin-top:30px}
+.hero-v2 .hero-cta{display:inline-flex;align-items:center;gap:18px;min-height:50px;padding:0 20px;background:#e8eef8;color:#101620;text-decoration:none;font-size:14px;font-weight:700;border-radius:7px;transition:background .15s}
+.hero-v2 .hero-cta:hover{background:#fff}
+.hero-v2 .hero-proof-link{color:#c6cfdd;text-decoration:none;font-size:13px;font-weight:600;padding:10px 0}
+.hero-v2 a:focus-visible{outline:2px solid #9dbdf0;outline-offset:4px}
+.hero-v2 .hero-benefits{display:flex;flex-wrap:wrap;gap:10px 17px;margin-top:25px;color:#a8b1bd;font-size:12px;line-height:1.5}
+.hero-v2 .hero-benefits span{display:inline-flex;gap:6px;align-items:center}
+.hero-v2 .hero-benefits span::before{content:"";width:5px;height:5px;border-radius:50%;background:#91aacb}
+.hero-v2 .founder-signature{display:flex;align-items:center;gap:11px;margin-top:37px;padding-top:21px;border-top:1px solid #ffffff16;width:fit-content}
+.hero-v2 .founder-monogram{width:35px;height:35px;border:1px solid #3a4655;border-radius:50%;display:grid;place-items:center;color:#c5d2e5;font-size:11px;font-weight:700}
+.hero-v2 .founder-signature strong{display:block;color:#f0f3f8;font-size:14px;font-weight:650;line-height:1.4}
+.hero-v2 .founder-signature small{display:block;color:#9da7b7;font-size:11px;line-height:1.6}
+.hero-v2 .hero-scene{position:absolute;right:0;top:50%;transform:translateY(-46%);width:64%;aspect-ratio:3/2;z-index:1;overflow:hidden}
+.hero-v2 .hero-scene-photo{display:block;width:100%;height:100%;object-fit:fill}
+.hero-v2 .hero-scene::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#090b0f 0%,#090b0f00 17%),linear-gradient(0deg,#050505 0%,#05050500 13%),linear-gradient(180deg,#090b0f 0%,#090b0f00 10%)}
+.hero-v2 .hero-brand-screen{position:absolute;left:0;top:0;width:600px;height:400px;transform-origin:0 0;z-index:1;visibility:hidden;overflow:hidden;pointer-events:none;background:linear-gradient(145deg,#172231,#0b111a 65%);font-family:Inter,Arial,sans-serif;color:#f5f7fb;padding:25px 28px}
+.hero-v2 .hbs-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:1.7px;color:#bac6d8;font-weight:600;border-bottom:1px solid #354354;padding-bottom:14px}
+.hero-v2 .hbs-mark{font-size:21px;letter-spacing:-1px;font-weight:800;color:#fff}
+.hero-v2 .hbs-heading{font-size:30px;line-height:1.12;letter-spacing:-1px;font-weight:750;margin:18px 0 7px}
+.hero-v2 .hbs-sub{font-size:14px;color:#b2c0d0;margin-bottom:19px}
+.hero-v2 .hbs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hero-v2 .hbs-card{height:79px;border:1px solid #344354;border-radius:7px;background:#ffffff05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.hero-v2 .hbs-logo{font-size:22px;font-weight:750;letter-spacing:-.6px}
+.hero-v2 .hbs-category{font-size:11px;color:#a8b8cb}
+.hero-v2 .hbs-foot{margin-top:16px;text-align:center;color:#a3b2c5;font-size:11px;letter-spacing:.8px}
+.hero-v2 .mobile-portfolio{display:none}
+@media(min-width:1500px){.hero-v2 .hero-scene{width:min(65%,1170px);right:0}.hero-v2 .hero-content{width:42%}}
+@media(max-width:1024px){
+.hero.hero-v2{display:flex;min-height:auto!important;padding:108px 5vw 40px!important}
+.hero-v2 .nav{left:5vw!important;right:5vw;top:24px!important}
+.hero-v2 .hero-content{width:100%;max-width:660px}
+.hero-v2 h1{font-size:clamp(42px,7vw,68px)!important}
+.hero-v2 .hero-scene{position:relative;width:min(100%,780px);align-self:center;right:auto;top:auto;transform:none;margin-top:25px}
+.hero-v2 .hero-scene::after{background:linear-gradient(0deg,#050505 0%,#05050500 10%),linear-gradient(180deg,#090b0f 0%,#090b0f00 8%)}
+.hero-v2 .founder-signature{margin-top:25px}
+.hero-v2 .mobile-portfolio{display:block;align-self:center;width:min(100%,780px);padding:17px 0 4px;border-top:1px solid #ffffff18;z-index:4}
+.hero-v2 .mobile-portfolio p{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9daabd;margin-bottom:12px}
+.hero-v2 .mobile-portfolio div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero-v2 .mobile-portfolio span{display:flex;align-items:center;justify-content:center;min-height:42px;font-size:clamp(10px,2.7vw,14px);font-weight:650;border:1px solid #ffffff14;border-radius:6px;color:#cdd5e2}
+}
+@media(max-width:540px){
+.hero.hero-v2{padding:94px 20px 34px!important}
+.hero-v2 .nav{left:20px!important;right:20px;top:18px!important}
+.hero-v2 .nav-links{gap:0}
+.hero-v2 .nav-links a:not(.nav-contact){display:none}
+.hero-v2 .nav-links .nav-contact{font-size:12px;padding:9px 12px}
+.hero-v2 .hero-content{max-width:none}
+.hero-v2 .eyebrow{font-size:10px;letter-spacing:.11em;margin-bottom:17px}
+.hero-v2 h1{font-size:clamp(34px,9vw,48px)!important;margin-bottom:19px}
+.hero-v2 .subtext{font-size:16px!important;line-height:1.55}
+.hero-v2 .hero-actions{margin-top:23px}
+.hero-v2 .hero-benefits{margin-top:19px;gap:7px 13px;font-size:11px}
+.hero-v2 .founder-signature{margin-top:24px;padding-top:16px}
+.hero-v2 .hero-scene{width:calc(100% + 24px);max-width:none;margin-top:19px}
+}
 </style></head>
 <body>
-<main class="hero" id="home">
-
-<div class="hero-brand-screen" aria-label="Selected brand collaboration examples"><div class="hbs-top"><span class="hbs-mark">MBojar</span><span>CREATOR PARTNERSHIPS</span></div><div class="hbs-heading">Selected brand collaborations.</div><p class="hbs-sub">Connecting creators with brands across industries.</p><div class="hbs-grid"><div class="hbs-card"><div class="hbs-logo" style=""><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4385ff"/><path d="M3 25 12 11 17 18 21 12 29 25Z" fill="#0b1628"/></svg><span>NordVPN</span></div><div class="hbs-category">Cybersecurity</div></div><div class="hbs-card"><div class="hbs-logo" style=""><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#21dfa8" d="M10 3h20l-4 8H13l-2 4h11l-4 7H7L3 29H0l6-14h7l3-6H7Z"/></svg><span>Freecash</span></div><div class="hbs-category">Rewards platform</div></div><div class="hbs-card"><div class="hbs-logo" style=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 7 27 19Q25 26 16 31 7 26 5 19L3 7Z" fill="#408bff"/><path d="m10 17 5 5 8-11" stroke="white" stroke-width="3" fill="none"/></svg><span>Atlas VPN</span></div><div class="hbs-category">Cybersecurity</div></div><div class="hbs-card"><div class="hbs-logo" style=""><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="13" stroke="#f54750" stroke-width="7" fill="none"/></svg><span>Opera</span></div><div class="hbs-category">Technology</div></div><div class="hbs-card"><div class="hbs-logo" style="font-size:17px;letter-spacing:0"><span>WAR THUNDER</span></div><div class="hbs-category">Gaming</div></div><div class="hbs-card"><div class="hbs-logo" style="color:#ff8c43"><span>TEMU</span></div><div class="hbs-category">E-commerce</div></div></div><div class="hbs-foot">Past collaboration examples · Not current offers</div></div>\n<div class="overlay"></div>
-
-<nav class="nav">
-
-<a href="#home" class="brand">
-
-<div class="logo-mark">MB</div>
-
-<div class="brand-name">
-<strong>MBojar</strong>
-</div>
-
-</a>
-
-<div class="nav-links">
-<a href="#proofs">Proof</a>
-<a href="#how-it-works">How It Works</a>
-<a href="#contact">Contact</a>
-</div>
-
+<main class="hero hero-v2" id="home">
+<nav class="nav" aria-label="Main navigation">
+<a href="#home" class="brand"><div class="logo-mark">MB</div><div class="brand-name"><strong>MBojar</strong></div></a>
+<div class="nav-links"><a href="#proofs">Past collaborations</a><a href="#how-it-works">How it works</a><a class="nav-contact" href="#contact">Get in touch</a></div>
 </nav>
-
-<div class="hero-mug">
-
-<img src="kubek.png" alt="Founder mug" />
-
-<div class="mug-text">
-
-<span class="mug-role">
-FOUNDER & DIRECTOR
-</span>
-
-<div class="mug-name">
-
-<div class="mug-line mug-arc-word">
-<span>M</span>
-<span>A</span>
-<span>T</span>
-<span>E</span>
-<span>U</span>
-<span>S</span>
-<span>Z</span>
-</div>
-
-<div class="mug-line mug-arc-word">
-<span>B</span>
-<span>O</span>
-<span>J</span>
-<span>A</span>
-<span>R</span>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<section class="hero-content">
-
+<section class="hero-content" aria-labelledby="hero-heading">
 <div class="left">
-
-<div class="eyebrow">
-PREMIUM CREATOR NETWORK
+<div class="eyebrow">Independent creator partnerships</div>
+<h1 id="hero-heading">Your trusted partner for <span>direct brand collaborations.</span></h1>
+<p class="subtext">I connect creators with relevant global brands. You choose the opportunities, negotiate directly and stay in control of your partnerships.</p>
+<div class="hero-actions"><a class="hero-cta" href="#contact">Join the creator network <span aria-hidden="true">→</span></a><a class="hero-proof-link" href="#proofs">See past collaborations</a></div>
+<div class="hero-benefits"><span>No exclusivity</span><span>No upfront fees</span><span>Direct brand contact</span></div>
+<div class="founder-signature"><div class="founder-monogram" aria-hidden="true">MB</div><div><strong>Mateusz Bojar</strong><small>Founder &amp; Director · ADSPAY</small></div></div>
 </div>
-
-<h1>
-Your Trusted<br>
-Partner For<br>
-<span>
-Direct Brand<br>
-Collaborations
-</span>
-</h1>
-
-<div class="subtext">
-
-<p>
-Helping creators build direct partnerships<br>
-with trusted global brands.
-</p>
-
-<p class="network-main">
-Be on the list brands use to discover creators.<br>
-Receive direct collaboration opportunities.
-</p>
-
-<div class="network-footer">
-
-I bring opportunities
-
-<span>•</span>
-
-You stay in control
-
-</div>
-
-</div>
-
-</div>
-
 </section>
-
+<div class="hero-scene">
+<img class="hero-scene-photo" src="obyteraz.png" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Mateusz Bojar at his desk with a laptop">
+<div class="hero-brand-screen" aria-label="Selected past collaborations: NordVPN, Freecash, Atlas VPN, Opera, War Thunder and Temu">
+<div class="hbs-top"><span class="hbs-mark">MBojar</span><span>CREATOR PARTNERSHIPS</span></div>
+<div class="hbs-heading">Selected brand collaborations.</div><p class="hbs-sub">Connecting creators with brands across industries.</p>
+<div class="hbs-grid"><div class="hbs-card"><div class="hbs-logo" style="color:#dce9ff;">NordVPN</div><div class="hbs-category">Cybersecurity</div></div><div class="hbs-card"><div class="hbs-logo" style="color:#7be4be;">Freecash</div><div class="hbs-category">Rewards</div></div><div class="hbs-card"><div class="hbs-logo" style="color:#c1d9ff;">Atlas VPN</div><div class="hbs-category">Cybersecurity</div></div><div class="hbs-card"><div class="hbs-logo" style="color:#f1a4aa;">Opera</div><div class="hbs-category">Technology</div></div><div class="hbs-card"><div class="hbs-logo" style="color:#e5e8ed;font-size:17px">WAR THUNDER</div><div class="hbs-category">Gaming</div></div><div class="hbs-card"><div class="hbs-logo" style="color:#ffae75;">TEMU</div><div class="hbs-category">E-commerce</div></div></div>
+<div class="hbs-foot">Past campaign examples · Not current offers</div>
+</div>
+</div>
+<div class="mobile-portfolio"><p>Selected past collaborations</p><div><span>NordVPN</span><span>Freecash</span><span>Atlas VPN</span><span>Opera</span><span>WAR THUNDER</span><span>TEMU</span></div></div>
 </main>
 
 <section
@@ -648,15 +628,16 @@ submitButton.textContent=old;
 </script>
 
 <script>
-(()=>{const hero=document.querySelector('.hero'),screen=document.querySelector('.hero-brand-screen');if(!hero||!screen)return;
-function layout(){const st=getComputedStyle(hero),w=hero.clientWidth,h=hero.clientHeight;let iw,ih;const size=st.backgroundSize.split(' ');const length=(s,n)=>s.endsWith('%')?parseFloat(s)*n/100:parseFloat(s);
-if(size[0]==='cover'||size[0]==='contain'){const k=(size[0]==='cover'?Math.max:Math.min)(w/1536,h/1024);iw=1536*k;ih=1024*k;}else{iw=size[0]==='auto'?NaN:length(size[0],w);ih=!size[1]||size[1]==='auto'?NaN:length(size[1],h);if(!Number.isFinite(iw))iw=Number.isFinite(ih)?ih*1.5:1536;if(!Number.isFinite(ih))ih=iw/1.5;}
-const pos=(s,space)=>s==='right'||s==='bottom'?space:s==='center'?space/2:s==='left'||s==='top'?0:s.endsWith('%')?parseFloat(s)*space/100:parseFloat(s)||0;
-const x=pos(st.backgroundPositionX,w-iw),y=pos(st.backgroundPositionY,h-ih),k=iw/1536;
-// Match the four corners of the visible screen; preserve the pointing hand using a tiny notch.
+(()=>{const scene=document.querySelector('.hero-v2 .hero-scene'),screen=document.querySelector('.hero-v2 .hero-brand-screen');if(!scene||!screen)return;
+function layout(){const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;
 const pts=[[270,408],[862,410],[884,776],[273,803]];
-const p=pts.map(([a,b])=>[x+a*k,y+b*k]);const [A,B,C,D]=p;const dx1=B[0]-C[0],dx2=D[0]-C[0],dx3=A[0]-B[0]+C[0]-D[0],dy1=B[1]-C[1],dy2=D[1]-C[1],dy3=A[1]-B[1]+C[1]-D[1],det=dx1*dy2-dx2*dy1;const g=(dx3*dy2-dx2*dy3)/det,j=(dx1*dy3-dx3*dy1)/det;const a=(B[0]-A[0]+g*B[0])/600,b=(D[0]-A[0]+j*D[0])/400,d=(B[1]-A[1]+g*B[1])/600,e=(D[1]-A[1]+j*D[1])/400;
-screen.style.left='0';screen.style.top='0';screen.style.transform='matrix3d('+[a,d,0,g/600,b,e,0,j/400,0,0,1,0,A[0],A[1],0,1].join(',')+')';screen.style.clipPath='polygon(0 0,100% 0,100% 45%,97.8% 46%,97.5% 50%,100% 53%,100% 100%,0 100%)';screen.style.visibility='visible';
-}new ResizeObserver(layout).observe(hero);window.addEventListener('load',layout);layout();})();
+const [A,B,C,D]=pts.map(([x,y])=>[x*w/1536,y*h/1024]);
+const dx1=B[0]-C[0],dx2=D[0]-C[0],dx3=A[0]-B[0]+C[0]-D[0],dy1=B[1]-C[1],dy2=D[1]-C[1],dy3=A[1]-B[1]+C[1]-D[1],det=dx1*dy2-dx2*dy1;if(!det)return;
+const g=(dx3*dy2-dx2*dy3)/det,j=(dx1*dy3-dx3*dy1)/det,a=(B[0]-A[0]+g*B[0])/600,b=(D[0]-A[0]+j*D[0])/400,d=(B[1]-A[1]+g*B[1])/600,e=(D[1]-A[1]+j*D[1])/400;
+screen.style.transform='matrix3d('+[a,d,0,g/600,b,e,0,j/400,0,0,1,0,A[0],A[1],0,1].join(',')+')';
+screen.style.clipPath='polygon(0 0,100% 0,100% 45%,97.8% 46%,97.5% 50%,100% 53%,100% 100%,0 100%)';
+screen.style.visibility='visible';}
+if('ResizeObserver' in window)new ResizeObserver(layout).observe(scene);else window.addEventListener('resize',layout);
+window.addEventListener('load',layout);layout();})();
 </script></body>
 </html>
