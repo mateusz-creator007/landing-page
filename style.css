@@ -4533,3 +4533,17 @@ html { scroll-padding-top: 100px; }
 .hero .hero-artwork { height:auto; }
 .hero-artwork-photo { display:block; width:100%; height:auto; }
 .hero-laptop-overlay { display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+
+
+/* Desktop hero typography refinement; preserve tablet/mobile and artwork. */
+@media (min-width:1025px) {
+  .hero .hero-copy { max-width:690px; }
+  .hero .hero-kicker { font-size:12px; margin-bottom:28px; }
+  .hero #hero-heading { font-size:clamp(47px,4.78vw,84px) !important; margin-bottom:28px; }
+  html:not([lang="en"]) .hero #hero-heading { font-size:clamp(40px,4.18vw,71px) !important; }
+  .hero .hero-description { font-size:clamp(18px,1.45vw,22px); max-width:570px; }
+  .hero .hero-actions { margin-top:37px; gap:24px; }
+  .hero .hero-cta { font-size:15px; min-height:55px; padding-inline:25px; }
+  .hero .hero-secondary { font-size:15px; }
+  .hero .hero-principles { font-size:13px; margin-top:38px; padding-top:24px; }
+}
